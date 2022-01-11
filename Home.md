@@ -174,8 +174,9 @@ Try to commit every ten lines but  if you can't try  to split commits based on  
 
 <!-- make sure tables are in 1NF form at least -->
 ## Tables
-* DROP TABLE IF EXISTS users;
-* CREATE TABLE users (
+```sql
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
   id UUID,
   authenticated BOOLEAN,
   name TEXT NOT NULL,
@@ -183,7 +184,7 @@ Try to commit every ten lines but  if you can't try  to split commits based on  
   image TEXT
   );
   DROP TABLE IF EXISTS maps;
-* CREATE TABLE maps (
+CREATE TABLE maps (
   id UUID PRIMARY KEY,
   user_id UUID REFERENCES users(id),
   title TEXT NOT NULL,
@@ -191,13 +192,13 @@ Try to commit every ten lines but  if you can't try  to split commits based on  
   flag BOOLEAN
   );
   DROP TABLE IF EXISTS flags;
-* CREATE TABLE flags (
+CREATE TABLE flags (
   id INTEGER PRIMARY KEY,
   map_id UUID REFERENCES maps(id),
   description TEXT
   );
   DROP TABLE IF EXISTS points;
-* CREATE TABLE points (
+CREATE TABLE points (
   id INTEGER PRIMARY KEY,
   user_id UUID REFERENCES users(id),
   map_id  UUID REFERENCES maps(id),
@@ -208,18 +209,18 @@ Try to commit every ten lines but  if you can't try  to split commits based on  
   latitude TEXT 
   );
   DROP TABLE IF EXISTS favourites;
-* CREATE TABLE favourites (
+CREATE TABLE favourites (
   id INTEGER PRIMARY KEY,
   user_id UUID REFERENCES users(id),
   map_id  UUID REFERENCES maps(id)
   );
   DROP TABLE IF EXISTS admins;
-* CREATE TABLE admins (
+CREATE TABLE admins (
   id INTEGER PRIMARY KEY,
   user_id UUID REFERENCES users(id),
   flag_id INTEGER REFERENCES flags(id)
   );
-    
+```    
   
   
 
